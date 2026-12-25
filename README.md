@@ -1,25 +1,34 @@
 # WallTaTUI
 
-A small macOS terminal wallpaper picker built with SwiftTUI.
+A small terminal wallpaper picker.
+
+- **Linux (KDE Plasma)**: written in Go, in [`app`](app). Described below.
+- **macOS**: written in Swift, in [`app/mac-os`](app/mac-os/README.md).
 
 ## Run
 
 ```sh
-swift run
+go run ./app/cmd/walltatui
 ```
 
-The app creates `~/Documents/WallTaTui` on startup. Put image files directly
-in that folder, then press `r` to reload them.
+The app creates `WallTaTui` in your Documents folder on startup. Put image
+files directly in that folder, then press `r` to reload them. Use `--dir` to
+pick from another folder.
 
 Controls:
 
-- Arrow keys: move between images
-- Enter: set the selected image on every connected display
+- Arrow keys or `j`/`k`: move between images
+- Page Up/Page Down: move by a page
+- Enter: set the selected image on every monitor
 - `r`: refresh the image list
 - `q` or Escape: quit
 
-Preview output uses Kitty graphics in Kitty/WezTerm, iTerm2 inline images in
-iTerm2, and SwiftTUI ANSI truecolor cells elsewhere.
+Supported formats are PNG, JPEG, GIF, TIFF and WebP. Previews are sharp in
+terminals with a graphics protocol, such as Ghostty and Kitty, and drawn with
+colored half blocks elsewhere.
 
-Supported extensions are PNG, JPG/JPEG, HEIC, GIF, TIFF, WebP, and Nikon NEF
-RAW files when the macOS image APIs can decode them.
+## Test
+
+```sh
+go test ./app/...
+```

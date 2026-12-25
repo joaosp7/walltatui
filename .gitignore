@@ -1,16 +1,9 @@
-# Swift Package Manager
-.build/
-.swiftpm/
-Package.resolved
-
-# Xcode
-DerivedData/
-*.xcuserstate
-xcuserdata/
-
 # macOS
 .DS_Store
 
 # Local tooling
 .claude/
 .opencode/
+
+# Go binary
+/walltatui
