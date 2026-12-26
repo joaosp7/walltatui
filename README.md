@@ -5,11 +5,25 @@ A small terminal wallpaper picker.
 - **Linux (KDE Plasma)**: written in Go, in [`app`](app). Described below.
 - **macOS**: written in Swift, in [`app/mac-os`](app/mac-os/README.md).
 
+## Install
+
+On Linux, with [Go](https://go.dev/doc/install) installed:
+
+```sh
+./install.sh
+```
+
+This builds the app and installs the `walltatui` command in `~/.local/bin`,
+adding that folder to your `PATH` if needed. Set `BIN_DIR` to install
+elsewhere. Run the script again to update.
+
 ## Run
 
 ```sh
-go run ./app/cmd/walltatui
+walltatui
 ```
+
+Or, without installing, `go run ./app/cmd/walltatui`.
 
 The app creates `WallTaTui` in your Documents folder on startup. Put image
 files directly in that folder, then press `r` to reload them. Use `--dir` to
