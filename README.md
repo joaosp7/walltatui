@@ -7,15 +7,22 @@ A small terminal wallpaper picker.
 
 ## Install
 
-On Linux, with [Go](https://go.dev/doc/install) installed:
+On Linux (amd64 or arm64):
 
 ```sh
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/joaosp7/walltatui/main/install.sh | bash
 ```
 
-This builds the app and installs the `walltatui` command in `~/.local/bin`,
-adding that folder to your `PATH` if needed. Set `BIN_DIR` to install
-elsewhere. Run the script again to update.
+Or run `./install.sh` from a checkout. It downloads the latest release, checks
+it against the release's checksums and installs the `walltatui` command in
+`~/.local/bin`, adding that folder to your `PATH` if needed. Run it again to
+update.
+
+Set `BIN_DIR` to install elsewhere, or `VERSION` to pick a release:
+
+```sh
+VERSION=v0.1.0 BIN_DIR=~/bin ./install.sh
+```
 
 ## Run
 
@@ -23,7 +30,8 @@ elsewhere. Run the script again to update.
 walltatui
 ```
 
-Or, without installing, `go run ./app/cmd/walltatui`.
+Or, from source with [Go](https://go.dev/doc/install),
+`go run ./app/cmd/walltatui`.
 
 The app creates `WallTaTui` in your Documents folder on startup. Put image
 files directly in that folder, then press `r` to reload them. Use `--dir` to
