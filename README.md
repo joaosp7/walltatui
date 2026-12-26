@@ -46,3 +46,15 @@ colored half blocks elsewhere.
 ```sh
 go test ./app/...
 ```
+
+## Release
+
+With the [GitHub CLI](https://cli.github.com) logged in, from an up-to-date
+`main`:
+
+```sh
+./release.sh v1.2.3
+```
+
+This runs the tests, builds the Linux binaries (amd64 and arm64) and publishes
+them as a GitHub release. Add `--dry-run` to only build them into `dist/`.
