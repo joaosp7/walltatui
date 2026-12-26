@@ -7,3 +7,6 @@
 
 # Go binary
 /walltatui
+
+# Release builds
+/dist/
